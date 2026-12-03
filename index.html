@@ -343,6 +343,22 @@
     .membres li.toi .nom, .points td:last-child { color: #111; }
     .liste li::marker { color: #555; }
   }
+
+  /* ---------- Le verrou du jour J ---------- */
+  .actu { background: var(--pierre-2); border: 1px solid var(--laiton); border-radius: 2px; padding: 0.4rem 1.1rem 1.1rem; margin: 0 0 3.25rem; }
+  .actu h2 { font-size: 1.5rem; }
+  .actu h3 { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--laiton); margin: 1.4rem 0 0.4rem; }
+  .actu-msg { color: var(--brume); margin: 0 0 1rem; }
+  .actu.pret .actu-msg { color: var(--ecume); }
+  .actu-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .actu-form label { width: 100%; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brume); }
+  .actu-form input { flex: 1 1 10rem; min-width: 0; min-height: 44px; padding: 0.5rem 0.75rem; font: inherit; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--pierre); color: var(--ecume); border: 1px solid rgba(196, 164, 110, 0.55); border-radius: 2px; }
+  .actu-form button { min-height: 44px; padding: 0.5rem 1.2rem; font: inherit; font-weight: 500; background: var(--laiton); color: var(--pierre); border: 0; border-radius: 2px; cursor: pointer; }
+  .actu-err { color: #e8a49b; margin: 0.6rem 0 0; }
+  .actu-intro { font-family: var(--serif); font-style: italic; color: var(--laiton); margin: 0; }
+  .actu.ouverte { border-width: 2px; }
+  @media print { .actu-verrou { display: none; } .actu { background: none; } }
 </style>
 </head>
 <body>
@@ -376,20 +392,34 @@
 
   <p class="avertissement">Ce dossier est à toi seule. Ne le montre à personne, pas même à Jean-Charles.</p>
 
+  <section class="actu" id="actu">
+    <h2>Ta fiche actualisée</h2>
+    <div class="actu-verrou">
+      <p class="actu-msg">Cette partie de ta fiche s'ouvrira le samedi 5 décembre, au lancement de la soirée. Le maître du jeu te donnera le code.</p>
+      <form class="actu-form" autocomplete="off">
+        <label for="code-actu">Code du maître du jeu</label>
+        <input id="code-actu" name="code" type="text" autocapitalize="characters" spellcheck="false">
+        <button type="submit">Ouvrir</button>
+      </form>
+      <p class="actu-err" hidden>Ce n'est pas le bon code.</p>
+    </div>
+    <div class="actu-contenu" hidden></div>
+    <script type="application/json" id="actu-data">{"s": "Hl/XIJLepRbN2UE4t0vbGw==", "i": "hzQXrkVm+/dZu3lr", "c": "LqNOZbjaXHf6Qm3CC0v06VgXL6Y0yqvxzLBGJ+ReI+KV9l/Al7FL0E/HOAsx0Bx44/cymgaEUooxjiRxDOppOPVjyaNM/p5MCEu2uJ88hJ3pWFqjk3Vq/koXuqsbb1mPHQ3V/DTYZZhBAwjZiUH8hNQ9nhL+3ZkQMUIsyurJLxEgH6pg7doIuoUsKsWKcx9nS2/AI9Y+Je75g6VRkAssVimIhHW4r17sAHiYJKeykdtSNvmMQnZsKg8yTf3QPfhBExpTtMA8l2PXhKAapsDwZrrMNrKsn92gMC6/wezNrS3j55yGUzU+gmidHJLxeQv66IJkcugCyIHx2K9nR6Jv3aW1ZXVkt9/DAbgiGoMG3VZjJR/iknbdmgfFOzmDnfYOlZB/JWyUiyPtud11EtKnCVcRxMvHlsLy51L9WgbBX2cEnDoX+iRtN5Fe47Q83Aylqw+hvUAN9c96Ju7mGeCATQBz5EE0mXYA0eAYEJPHBGqtqryec6g/d2RzU9AjtCgKNi/vGW3N6cHn4hZjRehEtVBmAJ50CJyDch1SYmf/vBclxn2lDHmD/U7Se22SNgBbyxfwJdfQkRlO6g+AuvxdnlYfIDDRPshOlt24UKTyM9PDrUb1YLJxzEG7px8cKjzRUliucm+Smf7TJL0vbfM4lmaqmaBE9bo4i9R44FoRZrX8lnEQpXznkRDgjjDArtccYKsCSvf/0IRcQTk84EjzopSOZDir36r5DbyFXmvoNK61k553m/XL1vlW8D+X2yyAivSiUDJ8sTIvHresgr1eJNPnn0i8OAb6zUgWtwJC08jPne2GthQF8j4b06GV5ttD5S9YpDM+DpNCF4efoghwmaMPaLG9S7obOIea9H1cEKUetkE7hLj1/XBjZDsiq+bJ7n3xlERFfluugD1GT9EAEPV8fXiwrzBN4X7MLQ35A8gWnSUInJJm0caHGpmN/NvK+VH46M3a6E0CUiiSbzm4ZOLg6UVHTnz20N/ArHcM7YfkRGLxd06/xmpIS7Cm89OPMcee78DO", "n": 200000}</script>
+  </section>
+
   <section>
     <h2>Qui tu es</h2>
     <p>C'est toi qui fais tourner La Cascade&nbsp;: les réservations, les séminaires, les traiteurs, les factures. Tu en connais chaque recoin. Jean-Charles a construit le lieu&nbsp;; toi, tu le fais vivre.</p>
-    <p>Depuis quelques semaines, Jean-Charles a changé. Il s'absente, il ment mal, et il passe des soirées entières au mobil home.</p>
+    <p>Depuis quelques semaines, Jean-Charles a changé. Il s'absente, il ment mal, et il passe des soirées entières au mobil home. Et chaque fois, Léa n'est jamais loin.</p>
   </section>
 
   <section>
     <h2>Le cercle</h2>
     <p>Treize membres, tous fortunés, tous ambitieux. Chaque samedi soir, l'un d'eux présente un projet, et le fonds commun décide d'y investir ou non. Pour entrer, chacun a versé 300&nbsp;000&nbsp;€.</p>
-    <p>Depuis 2021, le fonds a financé une quinzaine de projets. Certains ont rapporté gros, comme un domaine viticole de la Côte de Nuits&nbsp;; d'autres beaucoup moins, comme une application de location de yachts&nbsp;; quelques-uns attendent encore une décision. Parmi les derniers financés&nbsp;: la rénovation de la salle panoramique de Jean-Charles, en 2024, pour 600&nbsp;000&nbsp;€, en échange du droit de s'y réunir à vie, et Origine, la marque d'hydromel pétillant de Margaux, Manon et Agathe, pour 800&nbsp;000&nbsp;€. Aujourd'hui, il reste 1,9&nbsp;M€ dans les caisses.</p>
-    <p>Théo Delmas en est le trésorier. Avant que le cercle mette un euro quelque part, Théo vérifie tout. Tout le monde l'apprécie, et tout le monde le craint un peu. Le samedi 5 décembre, il présentera au cercle son audit du fonds.</p>
+    <p>Depuis 2021, le fonds a financé une quinzaine de projets. Certains ont rapporté gros, comme un domaine viticole de la Côte de Nuits&nbsp;; d'autres beaucoup moins, comme une application de location de yachts&nbsp;; quelques-uns attendent encore une décision. Parmi les derniers financés&nbsp;: la rénovation de la salle panoramique de Jean-Charles, en 2024, pour 600&nbsp;000&nbsp;€, en échange du droit de s'y réunir à vie, et Origine, la marque d'hydromel pétillant de Margaux, Manon et Agathe, pour 800&nbsp;000&nbsp;€. Avant la disparition de Théo, il restait 1,9&nbsp;M€ dans les caisses.</p>
+    <p>Théo Delmas en était le trésorier. Avant que le cercle mette un euro quelque part, Théo vérifiait tout. Tout le monde l'appréciait, et tout le monde le craignait un peu.</p>
     <ul class="membres">
       <li><span class="nom">Jean-Charles</span><span class="qui">Propriétaire de La Cascade, président du cercle</span></li>
-      <li><span class="nom">Théo Delmas</span><span class="qui">Trésorier du cercle</span></li>
       <li class="toi"><span class="nom">Lucile</span><span class="qui">Toi. Gère les réservations de La Cascade</span></li>
       <li><span class="nom">Amaury</span><span class="qui">Dirige Maison Arvel, rénovation de demeures de prestige</span></li>
       <li><span class="nom">Evann</span><span class="qui">Commercial chez Maison Arvel</span></li>
@@ -401,8 +431,19 @@
       <li><span class="nom">Emma</span><span class="qui">Marketing digital, s'occupe de l'image des Dérives</span></li>
       <li><span class="nom">Victor</span><span class="qui">Expert-comptable, associé de Théo au cabinet Delmas & Lacombe</span></li>
       <li><span class="nom">Marie-Anne</span><span class="qui">Consultante en communication</span></li>
+      <li class="absent"><span class="nom">Théo Delmas</span><span class="qui">Trésorier du cercle, disparu depuis le 28 novembre</span></li>
     </ul>
     <p class="couples">Dans la vie comme au cercle&nbsp;: Emma et Amaury, Margaux et Evann, Nikolay et Manon, et toi avec Jean-Charles.</p>
+  </section>
+
+  <section>
+    <h2>Ce que tout le monde sait</h2>
+    <p>Samedi dernier, le 28 novembre, Théo est resté à La Cascade après la réunion, comme souvent. Les membres sont partis au compte-gouttes, et personne ne se souvient de qui l'a vu en dernier.</p>
+    <p>À 23h47, tout le cercle a reçu son message&nbsp;:</p>
+    <div class="citation"><p>«&nbsp;Désolé pour tout. Je pars. Ne me cherchez pas.&nbsp;»</p></div>
+    <p>Dans la nuit, les 1,9&nbsp;M€ du fonds sont partis depuis son téléphone, vers un compte que la banque refuse de nommer. Lundi, sa Tesla a été retrouvée sur l'aire de covoiturage de Pouilly-en-Auxois. Sa mallette, dont il ne se séparait jamais, a disparu avec lui.</p>
+    <p>Jean-Charles a porté plainte pour abus de confiance. Mercredi, en réunion extraordinaire, il a annoncé au cercle que la gendarmerie entendrait chaque membre et pourrait fouiller les domiciles.</p>
+    <p>Ce soir, la réunion du samedi a lieu quand même. C'était le soir où Théo devait présenter son audit du fonds.</p>
   </section>
 
   <details class="scelle">
@@ -412,29 +453,71 @@
     </summary>
     <div class="contenu-scelle">
       <p>Depuis deux ans, c'est toi qui factures au cercle ses soirées du samedi&nbsp;: la salle, le traiteur, les vins. Et tu gonfles chaque facture. Le traiteur te demande 1&nbsp;500&nbsp;€, le cercle en paie 3&nbsp;000, et la différence part sur ton compte. Plus de 150&nbsp;000&nbsp;€ en deux ans. Jean-Charles n'en sait rien.</p>
-      <p>Théo, lui, épluche tout. Il présentera son audit du fonds le samedi 5 décembre, et tes factures passeront entre ses mains.</p>
+      <p>Théo l'avait vu. Le 21 novembre, il t'a prise à part&nbsp;: «&nbsp;Rembourse avant mon audit, et je n'en parlerai pas.&nbsp;» Tu n'as pas remboursé.</p>
       <p>Tu n'as pas d'équipe&nbsp;: ce secret, tu le portes seule.</p>
     </div>
   </details>
 
   <section>
+    <h2>Ta nuit du 28 novembre</h2>
+    <p>Tu es rentrée chez toi à pied vers 22h30, épuisée, et tu t'es couchée. Tu dormais quand Jean-Charles est rentré&nbsp;: tu ne sais pas à quelle heure.</p>
+  </section>
+
+  <section>
+    <h2>Ce que tu as vu</h2>
+    <ul class="liste">
+      <li>Le 28, en début de soirée, deux silhouettes ont fait plusieurs allers-retours vers la cabane du terrain de pétanque, comme pour se cacher. La plus grande, c'était Théo. L'autre, plus petite, tu ne l'as pas reconnue. Qu'allaient-ils faire là-bas, si souvent&nbsp;?</li>
+    </ul>
+  </section>
+
+  <details class="scelle">
+    <summary>
+      <span class="cachet" aria-hidden="true">C</span>
+      <span><span class="titre-scelle">Ton objet caché</span><span class="consigne">Touche pour briser le scellé</span></span>
+    </summary>
+    <div class="contenu-scelle">
+      <p>Les vraies factures du traiteur, celles qui prouvent tout. Mercredi 2 décembre, de peur d'une fouille chez toi, tu les as cachées ici même, à La Cascade. Sur le moment, tu n'étais pas sûre d'être seule. La cachette exacte s'affichera en haut de ta fiche au lancement de la soirée.</p>
+      <p>Si quelqu'un les compare aux factures payées par le cercle, tu es finie. Récupère-les avant les autres, dès que les fouilles seront ouvertes.</p>
+    </div>
+  </details>
+
+  <section>
     <h2>La caméra du mobil home</h2>
-    <p>Depuis octobre, quelqu'un monte au mobil home en cachette&nbsp;: une tasse oubliée, des papiers déplacés, la porte mal fermée. Jean-Charles dit que c'est Théo, qui y travaille le soir. Tu n'en es pas sûre.</p>
-    <p>Le 14 novembre, sans rien dire à personne, pas même à Jean-Charles, tu y as caché une petite caméra. Elle filme l'intérieur chaque fois que quelqu'un entre. Tu attendras un peu avant d'aller récupérer la clé d'enregistrement&nbsp;: il faut lui laisser le temps de filmer.</p>
+    <p>Depuis octobre, quelqu'un monte au mobil home en cachette&nbsp;: une tasse oubliée, des papiers déplacés, la porte mal fermée. Jean-Charles dit que c'est Théo, qui y travaillait le soir. Tu n'en es pas sûre.</p>
+    <p>Le 14 novembre, sans rien dire à personne, pas même à Jean-Charles, tu y as caché une petite caméra. Elle filme l'intérieur chaque fois que quelqu'un entre. Depuis la disparition de Théo, tu n'as pas osé y remonter pour récupérer la clé d'enregistrement.</p>
+    <p>Ce soir, dès que les fouilles seront ouvertes, récupère la caméra&nbsp;: la clé d'enregistrement est dedans, à la place des piles. Ouvre le compartiment pour la sortir. Il faudra ensuite un ordinateur pour la lire. Ce qu'elle a filmé, le cercle doit le voir.</p>
   </section>
 
   <section>
     <h2>Tes missions</h2>
     <ul class="liste">
-      <li>Que personne ne mette le nez dans tes factures.</li>
+      <li>Récupérer tes factures avant que quelqu'un ne tombe dessus.</li>
+      <li>Récupérer la clé de la caméra et montrer au cercle ce qu'elle a filmé.</li>
       <li>Découvrir ce que Jean-Charles fait au mobil home.</li>
+      <li>Découvrir ce qui est vraiment arrivé à Théo.</li>
     </ul>
   </section>
 
   <section>
-    <h2>D'ici la soirée</h2>
-    <p>Ce dossier dit qui tu es et ce que tu caches, à ce jour. Il sera complété avant la soirée, sur ce même lien&nbsp;: garde-le précieusement. Les règles du jeu et les points arriveront avec la suite.</p>
-    <p>D'ici là, garde tout ça pour toi. Sur le groupe «&nbsp;Le Cercle&nbsp;», tu peux réagir en restant dans ton rôle, sans rien dévoiler de ton secret.</p>
+    <h2>Les règles du cercle</h2>
+    <ol class="liste regles">
+      <li>Personne ne fouille avant que les lumières du domaine s'allument.</li>
+      <li>Si quelqu'un te surprend en train de récupérer ton objet, tu dois le lui montrer.</li>
+      <li>Tu peux mentir sur tout, sauf sur ton métier.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Les points</h2>
+    <table class="points">
+      <tr><td>Récupérer ton objet avant qu'un autre le trouve</td><td>+3</td></tr>
+      <tr><td>Trouver l'objet d'un autre membre</td><td>+2 par objet</td></tr>
+      <tr><td>Retrouver la mallette de Théo, ou une autre preuve de ce qui lui est arrivé</td><td>+2</td></tr>
+      <tr><td>Ton secret reste caché jusqu'au vote</td><td>+2</td></tr>
+      <tr><td>Au vote final, désigner le principal responsable de ce qui est arrivé à Théo</td><td>+5</td></tr>
+      <tr><td>Désigner son complice</td><td>+3</td></tr>
+      <tr><td>Trouver le mobile</td><td>+2</td></tr>
+    </table>
   </section>
 
 </main>
@@ -445,6 +528,38 @@
   window.addEventListener("beforeprint", function () {
     document.querySelectorAll("details").forEach(function (d) { d.open = true; });
   });
+</script>
+<script>
+(function () {
+  var box = document.getElementById("actu");
+  if (!box || !document.getElementById("actu-data")) return;
+  var data = JSON.parse(document.getElementById("actu-data").textContent);
+  var msg = box.querySelector(".actu-msg"), form = box.querySelector("form"), input = box.querySelector("input"),
+      err = box.querySelector(".actu-err"), out = box.querySelector(".actu-contenu"), verrou = box.querySelector(".actu-verrou");
+  if (Date.now() >= new Date("2026-12-05T19:00:00+01:00").getTime()) {
+    msg.textContent = "Ta fiche a été actualisée. Entre le code que le maître du jeu vient de donner.";
+    box.classList.add("pret");
+  }
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function norm(c) { return c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]/g, "").toUpperCase(); }
+  function ouvrir(code) {
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error("crypto"));
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(norm(code)), "PBKDF2", false, ["deriveKey"])
+      .then(function (k) { return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(data.s), iterations: data.n, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(data.i) }, key, b64(data.c)); })
+      .then(function (buf) {
+        out.innerHTML = new TextDecoder().decode(buf);
+        out.hidden = false; verrou.hidden = true; box.classList.add("ouverte");
+        try { localStorage.setItem("cascade-code", code); } catch (e) {}
+      });
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); err.hidden = true;
+    ouvrir(input.value).catch(function () { err.hidden = false; });
+  });
+  try { var c = localStorage.getItem("cascade-code"); if (c) ouvrir(c).catch(function () {}); } catch (e) {}
+})();
 </script>
 </body>
 </html>
